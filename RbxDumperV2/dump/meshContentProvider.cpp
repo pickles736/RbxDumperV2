@@ -1,4 +1,12 @@
 #include "../globals.h"
+#include "../classes/roblox.h"
+#include "../lib/mem.hpp"
+#include "../lib/rtti.hpp"
+#include "dump.h"
+
+#include <cmath>
+#include <cstdint>
+#include <string>
 
 // just deal with my different code style in this file
 // - kitodoescode

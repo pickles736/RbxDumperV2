@@ -1,4 +1,16 @@
 #include "globals.h"
+#include "lib/mem.hpp"
+#include "dump/dump.h"
+
+#include <tlhelp32.h>
+
+#include <chrono>
+#include <cstdlib>
+#include <cstring>
+#include <filesystem>
+#include <string>
+
+namespace fs = std::filesystem;
 
 static MODULEENTRY32 getModule(const char* moduleName, DWORD processId) {
     const HANDLE snapshot = CreateToolhelp32Snapshot(TH32CS_SNAPMODULE | TH32CS_SNAPMODULE32, processId);

@@ -1,4 +1,10 @@
 #include "../globals.h"
+#include "../classes/helper.h"
+#include "../classes/roblox.h"
+#include "../lib/mem.hpp"
+#include "dump.h"
+
+#include <cstdint>
 
 static Vector2 scaleFromBaseResolution(const Vector2& value, const Vector2& base)
 {

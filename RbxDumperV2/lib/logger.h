@@ -2,6 +2,7 @@
 #ifndef LOGGER_HPP
 #define LOGGER_HPP
 
+#include <windows.h>
 #include <iostream>
 #include <fstream>
 #include <string>

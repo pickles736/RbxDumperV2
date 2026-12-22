@@ -1,4 +1,11 @@
 #include "../globals.h"
+#include "../classes/helper.h"
+#include "../classes/roblox.h"
+#include "../lib/mem.hpp"
+#include "dump.h"
+
+#include <cctype>
+#include <cstdint>
 
 inline auto isAlnumString = [](const string& str) -> bool {
     for (char c : str) {

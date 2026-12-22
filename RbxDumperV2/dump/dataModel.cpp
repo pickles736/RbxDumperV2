@@ -1,5 +1,13 @@
 #include "../globals.h"
+#include "../classes/roblox.h"
+#include "../classes/helper.h"
+#include "../lib/mem.hpp"
+#include "dump.h"
+
+#include <cmath>
+#include <cstdint>
 #include <regex>
+#include <string>
 
 void Dump::DataModel() {
 	Helper::DoBasicScan(BasicScanConfig<uintptr_t>(

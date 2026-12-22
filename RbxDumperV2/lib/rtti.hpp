@@ -1,3 +1,10 @@
+#pragma once
+
+#include <cstdint>
+#include <string>
+#include <unordered_map>
+#include <vector>
+
 namespace rtti
 {
     std::string get(uintptr_t objectAddress);

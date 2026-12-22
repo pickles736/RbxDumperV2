@@ -1,4 +1,11 @@
 #include "../globals.h"
+#include "../classes/roblox.h"
+#include "../classes/helper.h"
+#include "../lib/mem.hpp"
+#include "dump.h"
+
+#include <cmath>
+#include <cstdint>
 
 void Dump::Camera() {
 	uintptr_t workspace = Roblox::FindFirstChild(Globals::dataModel, "Workspace");

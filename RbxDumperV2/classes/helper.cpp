@@ -1,4 +1,7 @@
-#include "../globals.h"
+#include "helper.h"
+#include "../lib/mem.hpp"
+
+#include <cstring>
 
 namespace Helper {
     RbxDumper::Offset DoRTTIScan(RTTIScanConfig config)

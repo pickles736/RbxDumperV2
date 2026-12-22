@@ -1,4 +1,7 @@
 #include "../globals.h"
+#include "../lib/mem.hpp"
+#include "roblox.h"
+
 namespace Roblox {
 	vector<uintptr_t> GetChildren(uintptr_t instance)
 	{

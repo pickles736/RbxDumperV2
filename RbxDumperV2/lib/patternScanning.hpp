@@ -1,3 +1,18 @@
+#pragma once
+
+#include "logger.h"
+
+#include <algorithm>
+#include <cstdint>
+#include <cstring>
+#include <fstream>
+#include <iterator>
+#include <sstream>
+#include <string>
+#include <vector>
+
+using namespace std;
+
 namespace PatternScanning {
     inline ifstream fileData;
     inline vector<unsigned char> buffer;

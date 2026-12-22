@@ -1,4 +1,8 @@
 #include "../globals.h"
+#include "../classes/roblox.h"
+#include "../classes/helper.h"
+#include "../lib/mem.hpp"
+#include "dump.h"
 
 void Dump::Animation() {
 	uintptr_t workspace = Roblox::FindFirstChild(Globals::dataModel, "Workspace");

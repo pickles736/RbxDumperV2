@@ -1,4 +1,11 @@
 #include "../globals.h"
+#include "../classes/helper.h"
+#include "../classes/roblox.h"
+#include "../lib/mem.hpp"
+#include "dump.h"
+
+#include <cmath>
+#include <cstdint>
 
 inline auto isValidChannel = [](float c) {
 	return c > 0.0f && c < 1.0f &&

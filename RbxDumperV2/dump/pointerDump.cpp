@@ -1,4 +1,13 @@
 #include "../globals.h"
+#include "../classes/helper.h"
+#include "../classes/roblox.h"
+#include "../lib/mem.hpp"
+#include "dump.h"
+
+#include <cmath>
+#include <cstdint>
+#include <string>
+#include <vector>
 
 bool isValidViewMatrix(const ViewMatrix_t& mat)
 {

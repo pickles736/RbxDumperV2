@@ -1,5 +1,7 @@
 #pragma once
-#include <Windows.h>
+#include <cstdint>
+#include <vector>
+#include <windows.h>
 #include <winternl.h>
 #include <stdexcept>
 #include <string>

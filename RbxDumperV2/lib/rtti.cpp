@@ -1,16 +1,17 @@
 #include "../globals.h"
+#include "../lib/mem.hpp"
+#include "rtti.hpp"
 
-#include <Windows.h>
-#include <TlHelp32.h>
-#include <DbgHelp.h>
+#include <windows.h>
+#include <tlhelp32.h>
+#include <dbghelp.h>
 
 #include <algorithm>
 #include <cstdint>
 #include <cstring>
 #include <string>
+#include <unordered_map>
 #include <vector>
-
-#pragma comment(lib, "Dbghelp.lib")
 
 struct RttiCompleteObjectLocator {
     DWORD signature;

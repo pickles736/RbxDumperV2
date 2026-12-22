@@ -1,4 +1,12 @@
 #include "../globals.h"
+#include "../classes/helper.h"
+#include "../classes/roblox.h"
+#include "../lib/mem.hpp"
+#include "dump.h"
+
+#include <cstdint>
+#include <string>
+#include <vector>
 
 bool isInRange(double value, double min, double max) {
 	return value >= min && value <= max;

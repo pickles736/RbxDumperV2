@@ -1,3 +1,16 @@
+#pragma once
+
+#include <algorithm>
+#include <cmath>
+#include <cstdint>
+#include <iomanip>
+#include <sstream>
+#include <string>
+
+#ifndef M_PI
+#define M_PI 3.14159265358979323846f
+#endif
+
 constexpr float floatEpsilon = 0.001f;
 
 inline bool FloatEqual(float a, float b) {
@@ -119,9 +132,9 @@ struct Matrix3x3 final {
     Vector3 MatrixToEulerAngles() const {
         Vector3 angles;
 
-        angles.y = asin(clamp(data[6], -1.0f, 1.0f));
+        angles.y = asin(std::clamp(data[6], -1.0f, 1.0f));
 
-        if (abs(data[6]) < 0.9999f) {
+        if (std::abs(data[6]) < 0.9999f) {
             angles.x = atan2(-data[7], data[8]);
             angles.z = atan2(-data[3], data[0]);
         }

@@ -1,11 +1,12 @@
 #pragma once
 
 #include "Zydis/Zydis.h"
+#include <algorithm>
+#include <array>
+#include <iostream>
 #include <vector>
 #include <string>
-#include <iostream>
 #include <unordered_map>
-#include <array>
 #include <cstdint>
 
 namespace Dissasembler
@@ -16,7 +17,7 @@ namespace Dissasembler
         uint64_t address;
         std::string text;
         ZydisDecodedInstruction info;
-        std::array<ZydisDecodedOperand, ZYDIS_MAX_OPERAND_COUNT> operands;
+        std::array<ZydisDecodedOperand, ZYDIS_MAX_OPERAND_COUNT> operands{};
     };
 
     class Decoder
@@ -46,7 +47,7 @@ namespace Dissasembler
 
             if (offset >= bufferSize) return instructions;
 
-            size_t maxSize = min(size, bufferSize - offset);
+            size_t maxSize = std::min(size, bufferSize - offset);
 
             while (offset < startOffset + maxSize)
             {

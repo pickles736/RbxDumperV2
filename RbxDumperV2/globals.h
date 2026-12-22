@@ -1,28 +1,21 @@
-#include <Windows.h>
-#include <iostream>
+#pragma once
+#include <windows.h>
 #include <d3d9.h>
 #include <dwmapi.h>
-#include <shared_mutex>
-#include <TlHelp32.h>
 #include <string>
-#include <vector>
-#include <sstream>
-#include <fstream>
 #include <filesystem>
+#include <fstream>
+#include <iterator>
 #include <regex>
 #define M_PI 3.14159265358979323846f
 
 using namespace std;
-namespace fs = filesystem;
-
 
 #include "lib/logger.h"
-#include "lib/mem.hpp"
 #include "lib/json.hpp"
 #include "classes/vectors.h"
 #include "lib/rtti.hpp"
 #include "lib/patternScanning.hpp"
-#include "lib/dissasemble.h"
 
 using json = nlohmann::ordered_json;
 
@@ -154,7 +147,3 @@ namespace DumperConfig {
 		}
 	}
 }
-
-#include "classes/helper.h"
-#include "classes/roblox.h"
-#include "dump/dump.h"

@@ -1,6 +1,14 @@
 // shout out to https://github.com/NtReadVirtualMemory/Roblox-FFlag-Dumper all credit to them ♥
 
 #include "../globals.h"
+#include "../lib/mem.hpp"
+#include "dump.h"
+
+#include <algorithm>
+#include <cctype>
+#include <cstdint>
+#include <string>
+#include <vector>
 
 namespace offsets {
 	uintptr_t fflagList = 0x0;

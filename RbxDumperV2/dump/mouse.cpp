@@ -1,4 +1,13 @@
 #include "../globals.h"
+#include "../classes/helper.h"
+#include "../classes/roblox.h"
+#include "../lib/mem.hpp"
+#include "dump.h"
+
+#include <cmath>
+#include <cstdint>
+#include <string>
+#include <vector>
 
 vector<string> splitString(const string& input, char delimiter) {
 	vector<string> result;

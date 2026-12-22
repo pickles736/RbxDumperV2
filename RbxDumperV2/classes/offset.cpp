@@ -1,5 +1,14 @@
 #include "../globals.h"
 
+#include <algorithm>
+#include <ctime>
+#include <fstream>
+#include <iomanip>
+#include <map>
+#include <sstream>
+#include <string>
+#include <unordered_map>
+
 unordered_map<string, pair<size_t, string>> typeMap = {
 	{"unsigned __int64", {sizeof(uintptr_t), "uintptr_t"}},
 	{"Vector3", {sizeof(Vector3), "Vector3"}},
