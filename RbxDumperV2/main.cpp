@@ -131,23 +131,24 @@ int main(const int argc, char* argv[])
 
 	Logger::Log(Logger::Level::Info, "Writing offsets to files...");
 
-    const string basePath = Globals::clientVersion + "/";
-    fs::create_directories(Globals::clientVersion);
+    // const string basePath = Globals::clientVersion + "/";
+    // fs::create_directories(Globals::clientVersion);
 
-	Globals::offsets.dumpToFile(basePath + "Offsets.txt", RbxDumper::FileType::TXT);
-    Globals::offsets.dumpToFile(basePath + "Offsets.hpp", RbxDumper::FileType::HPP);
-    Globals::offsets.dumpToFile(basePath + "Offsets.cs", RbxDumper::FileType::CS);
-    Globals::offsets.dumpToFile(basePath + "Offsets.json", RbxDumper::FileType::JSON, false);
-    Globals::offsets.dumpToFile(basePath + "OffsetsHex.json", RbxDumper::FileType::JSON);
+	// Globals::offsets.dumpToFile(basePath + "Offsets.txt", RbxDumper::FileType::TXT);
+    // Globals::offsets.dumpToFile(basePath + "Offsets.hpp", RbxDumper::FileType::HPP);
+    // Globals::offsets.dumpToFile(basePath + "Offsets.cs", RbxDumper::FileType::CS);
+    // Globals::offsets.dumpToFile(basePath + "Offsets.json", RbxDumper::FileType::JSON, false);
+    Globals::offsets.dumpToFile("offsets.json", RbxDumper::FileType::JSON, false);
+    // Globals::offsets.dumpToFile(basePath + "OffsetsHex.json", RbxDumper::FileType::JSON);
 
-    Globals::offsets.dumpToFile(basePath + "Types.json", RbxDumper::FileType::TYPESJSON);
-    Globals::offsets.dumpToFile(basePath + "Struct.hpp", RbxDumper::FileType::STRUCTHPP);
+    // Globals::offsets.dumpToFile(basePath + "Types.json", RbxDumper::FileType::TYPESJSON);
+    // Globals::offsets.dumpToFile(basePath + "Struct.hpp", RbxDumper::FileType::STRUCTHPP);
 
-    Globals::fflagOffsets.dumpToFile(basePath + "FFlags.txt", RbxDumper::FileType::TXT);
-    Globals::fflagOffsets.dumpToFile(basePath + "FFlags.hpp", RbxDumper::FileType::HPP);
-    Globals::fflagOffsets.dumpToFile(basePath + "FFlags.cs", RbxDumper::FileType::CS);
-    Globals::fflagOffsets.dumpToFile(basePath + "FFlags.json", RbxDumper::FileType::JSON, false);
-    Globals::fflagOffsets.dumpToFile(basePath + "FFlagsHex.json", RbxDumper::FileType::JSON);
+    // Globals::fflagOffsets.dumpToFile(basePath + "FFlags.txt", RbxDumper::FileType::TXT);
+    // Globals::fflagOffsets.dumpToFile(basePath + "FFlags.hpp", RbxDumper::FileType::HPP);
+    // Globals::fflagOffsets.dumpToFile(basePath + "FFlags.cs", RbxDumper::FileType::CS);
+    // Globals::fflagOffsets.dumpToFile(basePath + "FFlags.json", RbxDumper::FileType::JSON, false);
+    // Globals::fflagOffsets.dumpToFile(basePath + "FFlagsHex.json", RbxDumper::FileType::JSON);
 
     const auto endTime = chrono::high_resolution_clock::now();
     const chrono::duration<double> duration = endTime - startTime;
