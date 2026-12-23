@@ -51,7 +51,9 @@ foundname:
     }
     else
     {
-        Logger::Log(Logger::Level::Warning, "!!!!! Name failed to bruteforce !!!!!");
+        Logger::Log(Logger::Level::Error, "!!!!! Name failed to bruteforce !!!!!");
+        system("pause");
+        exit(1);
     }
 
     uintptr_t childrenStartOffset = 0;
