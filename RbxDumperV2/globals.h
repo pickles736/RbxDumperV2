@@ -108,42 +108,42 @@ namespace Globals {
 }
 
 namespace DumperConfig {
-	inline uintptr_t placeId = 0;
-	inline uintptr_t gameId = 0;
-	inline uintptr_t creatorId = 0;
+	inline uintptr_t placeId = 113264082193197;
+	inline uintptr_t gameId = 8220026920;
+	inline uintptr_t creatorId = 8979812863;
 	inline string localeId = "GB";
 	
-	inline bool load(const std::string& configPath = "config.json") {
-		std::string resolvedPath = configPath;
-		if (!std::filesystem::exists(resolvedPath) && std::filesystem::exists("../" + configPath)) {
-			resolvedPath = "../" + configPath;
-		}
+	// inline bool load(const std::string& configPath = "config.json") {
+	// 	std::string resolvedPath = configPath;
+	// 	if (!std::filesystem::exists(resolvedPath) && std::filesystem::exists("../" + configPath)) {
+	// 		resolvedPath = "../" + configPath;
+	// 	}
 
-		if (!std::filesystem::exists(resolvedPath)) {
-			Logger::Log(Logger::Level::Error, "config.json not found!");
-			return false;
-		}
+	// 	if (!std::filesystem::exists(resolvedPath)) {
+	// 		Logger::Log(Logger::Level::Error, "config.json not found!");
+	// 		return false;
+	// 	}
 
-		Logger::Log(Logger::Level::Info, "config.json found");
+	// 	Logger::Log(Logger::Level::Info, "config.json found");
 
-		try {
-			std::ifstream inFile(resolvedPath);
-			if (!inFile.is_open()) {
-				Logger::Log(Logger::Level::Error, "Failed to open config file: " + resolvedPath);
-				return false;
-			}
+	// 	try {
+	// 		std::ifstream inFile(resolvedPath);
+	// 		if (!inFile.is_open()) {
+	// 			Logger::Log(Logger::Level::Error, "Failed to open config file: " + resolvedPath);
+	// 			return false;
+	// 		}
 
-			json config = json::parse(inFile);
+	// 		json config = json::parse(inFile);
 
-			if (config.contains("placeId")) placeId = config["placeId"].get<uintptr_t>();
-			if (config.contains("gameId")) gameId = config["gameId"].get<uintptr_t>();
-			if (config.contains("creatorId")) creatorId = config["creatorId"].get<uintptr_t>();
-			if (config.contains("localeId")) localeId = config["localeId"].get<string>();
+	// 		if (config.contains("placeId")) placeId = config["placeId"].get<uintptr_t>();
+	// 		if (config.contains("gameId")) gameId = config["gameId"].get<uintptr_t>();
+	// 		if (config.contains("creatorId")) creatorId = config["creatorId"].get<uintptr_t>();
+	// 		if (config.contains("localeId")) localeId = config["localeId"].get<string>();
 			
-			return true;
-		} catch (const std::exception& e) {
-			Logger::Log(Logger::Level::Error, std::string("Error parsing ") + resolvedPath + ": " + e.what());
-			return false;
-		}
-	}
+	// 		return true;
+	// 	} catch (const std::exception& e) {
+	// 		Logger::Log(Logger::Level::Error, std::string("Error parsing ") + resolvedPath + ": " + e.what());
+	// 		return false;
+	// 	}
+	// }
 }
