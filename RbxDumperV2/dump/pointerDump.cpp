@@ -1,8 +1,8 @@
 #include "../globals.h"
 #include "../classes/helper.h"
-#include "../classes/roblox.h"
 #include "../lib/mem.hpp"
 #include "dump.h"
+#include "logger.h"
 
 #include <cmath>
 #include <cstdint>
@@ -78,6 +78,9 @@ void Dump::StaticDump()
 	if (!taskSchedulerPointer) {
 		Logger::Log(Logger::Level::Error, "!!!!! TaskScheduler::Pointer failed to dump !!!!!");
 		system("pause");
+		exit(1);
+	} else {
+		Logger::Log(Logger::Level::Success, std::format("Found TaskScheduler::Pointer at {:p} (absolute: {:p})", (const void*)taskSchedulerPointer, (const void*)(Globals::baseAddress + taskSchedulerPointer)));
 	}
 
 	Logger::Log(Logger::Level::Info, "Scanning for VisualEngine::Pointer && FakeDataModel::Pointer...");
@@ -98,11 +101,17 @@ void Dump::StaticDump()
 	if (!visualEnginePointer) {
 		Logger::Log(Logger::Level::Error, "!!!!! VisualEngine::Pointer failed to dump !!!!!");
 		system("pause");
+		exit(1);
+	} else {
+		Logger::Log(Logger::Level::Success, std::format("Found VisualEngine::Pointer at {:p} (absolute: {:p})", (const void*)visualEnginePointer, (const void*)(Globals::baseAddress + visualEnginePointer)));
 	}
 
 	if (!fakeDataModelPointer) {
 		Logger::Log(Logger::Level::Error, "!!!!! FakeDataModel::Pointer failed to dump !!!!!");
 		system("pause");
+		exit(1);
+	} else {
+		Logger::Log(Logger::Level::Success, std::format("Found FakeDataModel::Pointer at {:p} (absolute: {:p})", (const void*)fakeDataModelPointer, (const void*)(Globals::baseAddress + fakeDataModelPointer)));
 	}
 
 	Logger::Log(Logger::Level::Success, "Finished main pointer dump!");
@@ -161,7 +170,7 @@ foundjob: {
 	));
 
 	Globals::dataModel = Mem::Read<uintptr_t>(fakeDataModel + realDataModelOffset.value);
-	Logger::Log(Logger::Level::Success, "DataModel found at: " + to_string(Globals::dataModel));
+	Logger::Log(Logger::Level::Success, std::format("DataModel found at {:p}", (const void*)Globals::dataModel));
 
 	uintptr_t visualEngine = Mem::Read<uintptr_t>(Globals::baseAddress + visualEnginePointer);
 	Helper::DoBasicScan(BasicScanConfig<Vector2>(
