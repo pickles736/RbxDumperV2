@@ -152,4 +152,6 @@ int main(const int argc, char* argv[])
     const chrono::duration<double> duration = endTime - startTime;
     const string message = "Dumped " + to_string(Globals::offsets.offsets.size()) + " offsets and " + to_string(Globals::fflagOffsets.offsets.size()) + " FFlags in " + to_string(duration.count()) + "s";
     Logger::Log(Logger::Level::Success, message);
+
+    system("pause");
 }
