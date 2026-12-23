@@ -140,28 +140,23 @@ static uintptr_t getModuleContaining(
 }
 
 std::string rtti::get(uintptr_t objectAddress) {
-    if (!objectAddress || !Mem::IsValid(objectAddress)) {
+    if (!objectAddress || !Mem::IsValid(objectAddress))
         return "???";
-    }
 
-    const uintptr_t vtableAddress =
-        Mem::Read<uintptr_t>(objectAddress);
+    const uintptr_t vtableAddress = Mem::Read<uintptr_t>(objectAddress);
 
-    if (!vtableAddress || !Mem::IsValid(vtableAddress)) {
+    if (!vtableAddress || !Mem::IsValid(vtableAddress))
         return "???";
-    }
 
     const uintptr_t colAddress =
         Mem::Read<uintptr_t>(
             vtableAddress - sizeof(uintptr_t)
         );
 
-    if (!colAddress || !Mem::IsValid(colAddress)) {
+    if (!colAddress || !Mem::IsValid(colAddress))
         return "???";
-    }
 
-    const RttiCompleteObjectLocator col =
-        Mem::Read<RttiCompleteObjectLocator>(colAddress);
+    const RttiCompleteObjectLocator col = Mem::Read<RttiCompleteObjectLocator>(colAddress);
 
     uintptr_t typeInfoAddress =
         getModuleContaining(
@@ -169,17 +164,13 @@ std::string rtti::get(uintptr_t objectAddress) {
             colAddress
         ) + col.typeDescriptor;
 
-    if (!typeInfoAddress ||
-        !Mem::IsValid(typeInfoAddress)) {
+    if (!typeInfoAddress || !Mem::IsValid(typeInfoAddress))
         return "???";
-        }
 
-    const TypeDescriptor typeInfo =
-        Mem::Read<TypeDescriptor>(typeInfoAddress);
+    const TypeDescriptor typeInfo = Mem::Read<TypeDescriptor>(typeInfoAddress);
 
-    if (isAllZeros(typeInfo.name)) {
+    if (isAllZeros(typeInfo.name))
         return "???";
-    }
 
     return demangleSymbol(typeInfo.name);
 }
@@ -200,35 +191,29 @@ std::unordered_map<std::string, uintptr_t> rtti::scan(
     size_t remaining = symbols.size();
 
     for (uintptr_t offset = 0x8000000;
-         offset < 0x9000000 && remaining > 0;
+         offset < 0xB000000 && remaining > 0;
          offset += sizeof(uintptr_t)) {
 
-        const uintptr_t address =
-            Globals::baseAddress + offset;
+        const uintptr_t address = Globals::baseAddress + offset;
 
-        if (!Mem::IsValid(address)) {
+        if (!Mem::IsValid(address))
             continue;
-        }
 
-        const uintptr_t objectAddress =
-            Mem::Read<uintptr_t>(address);
+        const uintptr_t objectAddress = Mem::Read<uintptr_t>(address);
 
-        if (!Mem::IsValid(objectAddress)) {
+        if (!Mem::IsValid(objectAddress))
             continue;
-        }
 
         std::string rttiName;
 
         try {
             rttiName = get(objectAddress);
-        }
-        catch (...) {
+        } catch (...) {
             continue;
         }
 
-        if (rttiName == "???") {
+        if (rttiName == "???")
             continue;
-        }
 
         auto result = results.find(rttiName);
 
@@ -237,8 +222,8 @@ std::unordered_map<std::string, uintptr_t> rtti::scan(
 
             result->second = offset;
             --remaining;
-            }
-         }
+        }
+    }
 
     return results;
 }
