@@ -27,7 +27,7 @@ namespace Globals {
 	inline uintptr_t baseAddress = 0;
 	inline uintptr_t dataModel = 0;
 
-	inline string dumperVersion = "2.2.5";
+	inline string dumperVersion = "2.2.6";
 	inline string clientVersion = "";
 	inline string robloxPath = "";
 
