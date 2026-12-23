@@ -108,20 +108,10 @@ namespace RbxDumper
 		{
 		case HPP: {
 			out << "#pragma once" << endl;
-			out << "/* =============================================================" << endl;
-			out << "/*                       theo's offsets                         " << endl;
-			out << "/*                  https://offsets.imtheo.lol                  " << endl;
-			out << "/* -------------------------------------------------------------" << endl;
-			out << "/*  Dumped With     : RbxDumperV2                               " << endl;
-			out << "/*  Source code     : https://git.imtheo.lol/theo/RbxDumperV2   " << endl;
-			out << "/*  Roblox Version  : " << Globals::clientVersion << endl;
-			out << "/*  Dumper Version  : " << Globals::dumperVersion << endl;
-			out << "/*  Dumped At       : " << timestamp.str() << " (GMT)" << endl;
-			out << "/*  Total Offsets   : " << offsets.size() << endl;
-			out << "/* -------------------------------------------------------------" << endl;
-			out << "/*  Join the discord!                                           " << endl;
-			out << "/*  https://offsets.imtheo.lol/discord                          " << endl;
-			out << "/* =============================================================" << endl;
+			out << "/* -----------------------------------------------------------------" << endl;
+			out << "/*  Roblox Version  	 : " << Globals::clientVersion << endl;
+			out << "/*  Total Offsets   	 : " << offsets.size() << endl;
+			out << "/* -----------------------------------------------------------------" << endl;
 			out << "*/" << endl << endl;
 
 			out << "#include <cstdint>\n#include <string>" << endl;
@@ -154,20 +144,10 @@ namespace RbxDumper
 		}
 		case STRUCTHPP: {
 			out << "#pragma once" << endl;
-			out << "/* =============================================================" << endl;
-			out << "/*                       theo's offsets                         " << endl;
-			out << "/*                  https://offsets.imtheo.lol                  " << endl;
-			out << "/* -------------------------------------------------------------" << endl;
-			out << "/*  Dumped With     : RbxDumperV2                               " << endl;
-			out << "/*  Source code     : https://git.imtheo.lol/theo/RbxDumperV2   " << endl;
-			out << "/*  Roblox Version  : " << Globals::clientVersion << endl;
-			out << "/*  Dumper Version  : " << Globals::dumperVersion << endl;
-			out << "/*  Dumped At       : " << timestamp.str() << " (GMT)" << endl;
-			out << "/*  Total Offsets   : " << offsets.size() << endl;
-			out << "/* -------------------------------------------------------------" << endl;
-			out << "/*  Join the discord!                                           " << endl;
-			out << "/*  https://offsets.imtheo.lol/discord                          " << endl;
-			out << "/* =============================================================" << endl;
+			out << "/* -----------------------------------------------------------------" << endl;
+			out << "/*  Roblox Version  	 : " << Globals::clientVersion << endl;
+			out << "/*  Total Offsets   	 : " << offsets.size() << endl;
+			out << "/* -----------------------------------------------------------------" << endl;
 			out << "*/" << endl << endl;
 
 		    out << "#include <cstdint>\n#include <string>" << endl;
@@ -214,20 +194,10 @@ namespace RbxDumper
 		    break;
 		}
 		case CS: {
-			out << "/* =============================================================" << endl;
-			out << "/*                       theo's offsets                         " << endl;
-			out << "/*                  https://offsets.imtheo.lol                  " << endl;
-			out << "/* -------------------------------------------------------------" << endl;
-			out << "/*  Dumped With     : RbxDumperV2                               " << endl;
-			out << "/*  Source code     : https://git.imtheo.lol/theo/RbxDumperV2   " << endl;
-			out << "/*  Roblox Version  : " << Globals::clientVersion << endl;
-			out << "/*  Dumper Version  : " << Globals::dumperVersion << endl;
-			out << "/*  Dumped At       : " << timestamp.str() << " (GMT)" << endl;
-			out << "/*  Total Offsets   : " << offsets.size() << endl;
-			out << "/* -------------------------------------------------------------" << endl;
-			out << "/*  Join the discord!                                           " << endl;
-			out << "/*  https://offsets.imtheo.lol/discord                          " << endl;
-			out << "/* =============================================================" << endl;
+			out << "/* -----------------------------------------------------------------" << endl;
+			out << "/*  Roblox Version  	 : " << Globals::clientVersion << endl;
+			out << "/*  Total Offsets   	 : " << offsets.size() << endl;
+			out << "/* -----------------------------------------------------------------" << endl;
 			out << "*/" << endl << endl;
 
 			map<string, vector<Offset>> sorted;
@@ -274,13 +244,7 @@ namespace RbxDumper
 			}
 
 			json orderedRoot;
-			orderedRoot["Source"] = "https://offsets.imtheo.lol";
 			orderedRoot["Roblox Version"] = Globals::clientVersion;
-			orderedRoot["Dumper Version"] = Globals::dumperVersion;
-			orderedRoot["Dumped With"] = "RbxDumperV2";
-			orderedRoot["Dumped At"] = timestamp.str();
-			orderedRoot["Source Code"] = "https://git.imtheo.lol/theo/RbxDumperV2";
-			orderedRoot["Discord"] = "https://offsets.imtheo.lol/discord";
 			orderedRoot["Total Offsets"] = offsets.size();
 			orderedRoot[namespaceName] = offsetsJson;
 
@@ -295,14 +259,9 @@ namespace RbxDumper
 			}
 
 			json orderedRoot;
-			orderedRoot["Source"] = "https://offsets.imtheo.lol";
 			orderedRoot["Roblox Version"] = Globals::clientVersion;
-			orderedRoot["Dumper Version"] = Globals::dumperVersion;
-			orderedRoot["Dumped With"] = "RbxDumperV2";
-			orderedRoot["Dumped At"] = timestamp.str();
-			orderedRoot["Source Code"] = "https://git.imtheo.lol/theo/RbxDumperV2";
-			orderedRoot["Discord"] = "https://offsets.imtheo.lol/discord";
-			orderedRoot["Types"] = offsetsJson;
+			orderedRoot["Total Offsets"] = offsets.size();
+			orderedRoot[namespaceName] = offsetsJson;
 
 			out << orderedRoot.dump(4);
 			out.close();
