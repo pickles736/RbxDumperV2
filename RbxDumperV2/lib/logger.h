@@ -52,7 +52,7 @@ namespace Logger {
 				SetConsoleMode(handle, mode);
 			}
 
-			std::filesystem::create_directory("Logs");
+			// std::filesystem::create_directory("Logs");
 
 			auto now = std::chrono::system_clock::now();
 			std::time_t time = std::chrono::system_clock::to_time_t(now);
@@ -62,12 +62,12 @@ namespace Logger {
 #else
 			localtime_r(&time, &timeInfo);
 #endif
-			std::ostringstream fileNameStream;
-			fileNameStream << "Logs/"
-				<< std::put_time(&timeInfo, "%Y-%m-%d_%H-%M-%S")
-				<< ".log";
+			// std::ostringstream fileNameStream;
+			// fileNameStream << "Logs/"
+			// 	<< std::put_time(&timeInfo, "%Y-%m-%d_%H-%M-%S")
+			// 	<< ".log";
 
-			logFile.open(fileNameStream.str(), std::ios::out);
+			// logFile.open(fileNameStream.str(), std::ios::out);
 		}
 
 		void Log(Level logLevel, const std::string& message) {
@@ -105,10 +105,10 @@ namespace Logger {
 
 			std::string timestamp = GetTimestamp();
 			std::cout << colorCode << levelName << "\033[0m " << message << '\n';
-			if (logFile.is_open()) {
-				logFile << "[" << timestamp << "] " << levelName << " " << message << '\n';
-				logFile.flush();
-			}
+			// if (logFile.is_open()) {
+			// 	logFile << "[" << timestamp << "] " << levelName << " " << message << '\n';
+			// 	logFile.flush();
+			// }
 		}
 	};
 
