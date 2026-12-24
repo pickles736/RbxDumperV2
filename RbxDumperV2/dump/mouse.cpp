@@ -39,7 +39,7 @@ void dumpMouse()
 
 	if (mousePos.x < 100 || mousePos.y < 100)
 	{
-		Logger::Log(Logger::Level::Info, "Move your camera in game, then press any key to continue dumping");
+		Logger::Log(Logger::Level::Info, "Move your mouse in game, then press any key to continue dumping");
 		system("pause");
 		return dumpMouse();
 	}
