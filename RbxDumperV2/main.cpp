@@ -54,6 +54,12 @@ static string getModulePathByName(DWORD processId, const string& moduleName) {
 static void init() {
 	Logger::Log(Logger::Level::Info, "Initializing...");
 
+    Logger::Log(Logger::Level::Info, "Join this game: https://www.roblox.com/games/113264082193197/Dumper9000");
+    Logger::Log(Logger::Level::Info, "DO NOT MOVE THE CAMERA AFTER JOINING!");
+    Logger::Log(Logger::Level::Info, "After joining the game, press any key to start dumping offsets");
+    Logger::Log(Logger::Level::Info, "If the dump fails at any point, try fully restarting the Roblox client (it can stay in the tray sometimes)");
+    system("pause");
+
     const auto hwnd = FindWindowA(nullptr, "Roblox");
     DWORD processId;
     GetWindowThreadProcessId(hwnd, &processId);
@@ -69,12 +75,6 @@ static void init() {
     } else {
         Logger::Log(Logger::Level::Warning, "Could not detect Roblox max FPS, using default: " + to_string(static_cast<int>(Globals::maxFps)));
     }
-
-    Logger::Log(Logger::Level::Info, "Join this game: https://www.roblox.com/games/113264082193197/Dumper9000");
-    Logger::Log(Logger::Level::Info, "DO NOT MOVE THE CAMERA AFTER JOINING!");
-    Logger::Log(Logger::Level::Info, "After joining the game, press any key to start dumping offsets");
-    Logger::Log(Logger::Level::Info, "If the dump fails at any point, try fully restarting the Roblox client (it can stay in the tray sometimes)");
-    system("pause");
 
     auto module = getModule("RobloxPlayerBeta.exe", processId);
     Globals::baseAddress = reinterpret_cast<uintptr_t>(module.modBaseAddr);
