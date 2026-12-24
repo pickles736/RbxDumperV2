@@ -27,7 +27,7 @@ namespace Globals {
 	inline uintptr_t baseAddress = 0;
 	inline uintptr_t dataModel = 0;
 
-	inline string dumperVersion = "2.2.6";
+	inline string dumperVersion = "2.2.7";
 	inline string clientVersion = "";
 	inline string robloxPath = "";
 
@@ -111,7 +111,7 @@ namespace DumperConfig {
 	inline uintptr_t placeId = 113264082193197;
 	inline uintptr_t gameId = 8220026920;
 	inline uintptr_t creatorId = 8979812863;
-	inline string localeId = "GB";
+	inline string localeId = "EN";
 	
 	// inline bool load(const std::string& configPath = "config.json") {
 	// 	std::string resolvedPath = configPath;

@@ -191,7 +191,7 @@ std::unordered_map<std::string, uintptr_t> rtti::scan(
     size_t remaining = symbols.size();
 
     for (uintptr_t offset = 0x8000000;
-         offset < 0xB000000 && remaining > 0;
+         offset < 0x9000000 && remaining > 0;
          offset += sizeof(uintptr_t)) {
 
         const uintptr_t address = Globals::baseAddress + offset;

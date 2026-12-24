@@ -83,42 +83,23 @@ void Dump::StaticDump()
 		Logger::Log(Logger::Level::Success, std::format("Found TaskScheduler::Pointer at {:p} (absolute: {:p})", (const void*)taskSchedulerPointer, (const void*)(Globals::baseAddress + taskSchedulerPointer)));
 	}
 
-	Logger::Log(Logger::Level::Info, "Scanning for VisualEngine::Pointer && FakeDataModel::Pointer...");
+	Logger::Log(Logger::Level::Info, "Scanning for VisualEngine::Pointer...");
 
-	const std::vector<std::string> rttiSymbols = {
-		"RBX::Graphics::VisualEngine",
-		"RBX::DataModel"
-	};
-
-	const auto results = rtti::scan(rttiSymbols);
-
+	const auto results = rtti::scan({ "RBX::Graphics::VisualEngine" });
 	const auto visualEngineIt = results.find("RBX::Graphics::VisualEngine");
-	const auto dataModelIt = results.find("RBX::DataModel");
-
 	const uintptr_t visualEnginePointer = visualEngineIt != results.end() ? visualEngineIt->second : 0;
-	const uintptr_t fakeDataModelPointer = dataModelIt != results.end() ? dataModelIt->second : 0;
 
 	if (!visualEnginePointer) {
 		Logger::Log(Logger::Level::Error, "!!!!! VisualEngine::Pointer failed to dump !!!!!");
 		system("pause");
 		exit(1);
-	} else {
-		Logger::Log(Logger::Level::Success, std::format("Found VisualEngine::Pointer at {:p} (absolute: {:p})", (const void*)visualEnginePointer, (const void*)(Globals::baseAddress + visualEnginePointer)));
 	}
 
-	if (!fakeDataModelPointer) {
-		Logger::Log(Logger::Level::Error, "!!!!! FakeDataModel::Pointer failed to dump !!!!!");
-		system("pause");
-		exit(1);
-	} else {
-		Logger::Log(Logger::Level::Success, std::format("Found FakeDataModel::Pointer at {:p} (absolute: {:p})", (const void*)fakeDataModelPointer, (const void*)(Globals::baseAddress + fakeDataModelPointer)));
-	}
-
+	Logger::Log(Logger::Level::Success, std::format("Found VisualEngine::Pointer at {:p} (absolute: {:p})", (const void*)visualEnginePointer, (const void*)(Globals::baseAddress + visualEnginePointer)));
 	Logger::Log(Logger::Level::Success, "Finished main pointer dump!");
 
 	Globals::offsets.add("Pointer", "TaskScheduler", taskSchedulerPointer, "unsigned __int64");
 	Globals::offsets.add("Pointer", "VisualEngine", visualEnginePointer, "unsigned __int64");
-	Globals::offsets.add("Pointer", "FakeDataModel", fakeDataModelPointer, "unsigned __int64");
 
 	uintptr_t taskScheduler = Mem::Read<uintptr_t>(Globals::baseAddress + taskSchedulerPointer);
 
@@ -160,19 +141,32 @@ foundjob: {
 	Globals::offsets.add("JobName", "TaskScheduler", jobNameOff, "string");
 }
 
-	uintptr_t fakeDataModel = Mem::Read<uintptr_t>(Globals::baseAddress + fakeDataModelPointer);
-	RbxDumper::Offset realDataModelOffset = Helper::DoRTTIScan(RTTIScanConfig(
+	const uintptr_t visualEngine = Mem::Read<uintptr_t>(Globals::baseAddress + visualEnginePointer);
+	const RbxDumper::Offset fakeDataModelOffset = Helper::DoRTTIScan(RTTIScanConfig(
+		"FakeDataModel",
+		"VisualEngine",
+		{ visualEngine },
+		{ "RBX::DataModel" },
+		"unsigned __int64"
+	));
+	const uintptr_t fakeDataModel = Mem::Read<uintptr_t>(visualEngine + fakeDataModelOffset.value);
+	const RbxDumper::Offset realDataModelOffset = Helper::DoRTTIScan(RTTIScanConfig(
 		"RealDataModel",
 		"FakeDataModel",
 		{ fakeDataModel },
 		{ "RBX::DataModel" },
 		"unsigned __int64"
 	));
-
 	Globals::dataModel = Mem::Read<uintptr_t>(fakeDataModel + realDataModelOffset.value);
+
+	if (!Globals::dataModel) {
+		Logger::Log(Logger::Level::Error, "!!!!! DataModel failed to resolve through VisualEngine !!!!!");
+		system("pause");
+		exit(1);
+	}
+
 	Logger::Log(Logger::Level::Success, std::format("DataModel found at {:p}", (const void*)Globals::dataModel));
 
-	uintptr_t visualEngine = Mem::Read<uintptr_t>(Globals::baseAddress + visualEnginePointer);
 	Helper::DoBasicScan(BasicScanConfig<Vector2>(
 		"Dimensions",
 		"VisualEngine",

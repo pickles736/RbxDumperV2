@@ -168,38 +168,4 @@ void Dump::DataModel() {
 		targetFpsOffset++;
 	}
 	Globals::offsets.add("MaxFPS", "TaskScheduler", targetFpsOffset, "double");
-
-	uintptr_t fakeDatamodel = 0;
-	uintptr_t maybeRealDatamodel = 0;
-	bool found = false;
-
-	for (uintptr_t offset1 = 0x20; offset1 < 0x100; offset1 += 0x1) {
-		fakeDatamodel = Mem::Read<uintptr_t>(renderJob + offset1);
-		if (!Mem::IsValid(fakeDatamodel)) continue;
-
-		for (uintptr_t offset2 = 0x100; offset2 < 0x300; offset2 += 0x1) {
-			maybeRealDatamodel = Mem::Read<uintptr_t>(fakeDatamodel + offset2);
-			if (!Mem::IsValid(maybeRealDatamodel)) continue;
-
-			string name = Roblox::GetName(maybeRealDatamodel);
-			if (name == "Ugc") {
-				Globals::offsets.add("FakeDataModel", "RenderJob", offset1, "unsigned __int64");
-				Globals::offsets.add("RealDataModel", "RenderJob", offset2, "unsigned __int64");
-
-				found = true;
-				break;
-			}
-		}
-		if (found) break;
-	}
-
-	uintptr_t visualEngine = Mem::Read<uintptr_t>(Globals::baseAddress + Globals::offsets.get("Pointer", "VisualEngine").value);
-	uintptr_t fakeDataModel = Mem::Read<uintptr_t>(Globals::baseAddress + Globals::offsets.get("Pointer", "FakeDataModel").value);
-
-	Helper::DoBasicScan(BasicScanConfig<uintptr_t>(
-		"FakeDataModel",
-		"VisualEngine",
-		{ visualEngine },
-		{ fakeDataModel }
-	));
 }
