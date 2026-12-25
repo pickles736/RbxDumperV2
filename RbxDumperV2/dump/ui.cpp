@@ -4,15 +4,8 @@
 #include "../lib/mem.hpp"
 #include "dump.h"
 
+#include <algorithm>
 #include <cstdint>
-
-static Vector2 scaleFromBaseResolution(const Vector2& value, const Vector2& base)
-{
-	return {
-		value.x * (Globals::windowResolution.x / base.x),
-		value.y * (Globals::windowResolution.y / base.y)
-	};
-}
 
 void Dump::UI() {
 	uintptr_t players = Roblox::FindFirstChild(Globals::dataModel, "Players");
@@ -154,28 +147,42 @@ void Dump::UI() {
 		0.01f
 	)).value;
 
-	Helper::DoBasicScan(BasicScanConfig<float>(
+	constexpr float topbarInsetY = 58.f;
+	const float viewW = Globals::windowResolution.x;
+	const float viewH = Globals::windowResolution.y;
+	const float usableH = std::max(0.f, viewH - topbarInsetY);
+
+	const Vector2 expectedAbsSize(
+		0.433f * viewW + 100.f,
+		0.211f * usableH + 100.f
+	);
+	const Vector2 expectedAbsPos(
+		0.144f * viewW + 27.f,
+		0.122f * usableH + 87.f + topbarInsetY
+	);
+
+	Helper::DoBasicScan(BasicScanConfig<Vector2>(
 		"AbsoluteSize",
 		"GuiBase2D",
 		{ testFrame1 },
-		{ scaleFromBaseResolution(Vector2(931.360f, 315.642f), Vector2(1920, 1080)).x },
+		{ expectedAbsSize },
 		0x0,
-		0x1000,
-		0x1,
+		0x1500,
+		0x4,
 		false,
-		10.f
+		25.f
 	));
 
-	Helper::DoBasicScan(BasicScanConfig<float>(
+	Helper::DoBasicScan(BasicScanConfig<Vector2>(
 		"AbsolutePosition",
 		"GuiBase2D",
 		{ testFrame1 },
-		{ scaleFromBaseResolution(Vector2(303.480f, 269.684f), Vector2(1920, 1080)).x },
+		{ expectedAbsPos },
 		0x0,
-		0x1000,
-		0x1,
+		0x1500,
+		0x4,
 		false,
-		10.f
+		25.f
 	));
 
 	Globals::offsets.add("AbsoluteRotation", "GuiBase2D", rotationOff, "float");

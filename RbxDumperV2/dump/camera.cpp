@@ -24,7 +24,12 @@ void Dump::Camera() {
 		"Position",
 		"Camera",
 		{ currentCamera },
-		{ Vector3(0.f, 7.733f, 12.074f) }
+		{ Vector3(0.f, 7.733f, 12.074f) },
+		0x0,
+		0x1000,
+		0x4,
+		false,
+		0.5f
 	));
 
 	uintptr_t camRotOffset = 0;

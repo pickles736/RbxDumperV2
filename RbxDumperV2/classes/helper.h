@@ -116,6 +116,15 @@ namespace Helper {
 
 					if constexpr (std::is_floating_point_v<T>)
 						matches = !std::isnan(valueAtAddress) && std::abs(valueAtAddress - expected) <= config.elipson;
+					else if constexpr (std::is_same_v<T, Vector2>)
+						matches = !std::isnan(valueAtAddress.x) && !std::isnan(valueAtAddress.y) &&
+							std::abs(valueAtAddress.x - expected.x) <= config.elipson &&
+							std::abs(valueAtAddress.y - expected.y) <= config.elipson;
+					else if constexpr (std::is_same_v<T, Vector3>)
+						matches = !std::isnan(valueAtAddress.x) && !std::isnan(valueAtAddress.y) && !std::isnan(valueAtAddress.z) &&
+							std::abs(valueAtAddress.x - expected.x) <= config.elipson &&
+							std::abs(valueAtAddress.y - expected.y) <= config.elipson &&
+							std::abs(valueAtAddress.z - expected.z) <= config.elipson;
 					else
 						matches = valueAtAddress == expected;
 				}

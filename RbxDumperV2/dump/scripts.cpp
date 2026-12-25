@@ -4,11 +4,77 @@
 #include "../lib/mem.hpp"
 #include "dump.h"
 
+#include <array>
 #include <cstdint>
 #include <exception>
 #include <string>
 
-inline static const uint8_t expectedBytecode[] = { 0x22, 0xEE, 0x32, 0xE2, 0x41, 0x61, 0x14, 0x77, 0x90, 0xB0, 0x97, 0xE6, 0x7C, 0xFC, 0x11, 0xBD, 0x00, 0x4F, 0x45, 0x73, 0xBD, 0x71, 0xF1, 0xEE, 0xDB, 0xB4, 0x55, 0xD9, 0x7A, 0x2C, 0x81, 0x0A, 0x03, 0x15, 0xC3, 0x9C, 0x97, 0x15, 0xA0, 0xCF, 0x18, 0xD0, 0x3C, 0xD4, 0x51, 0x9A, 0xD7, 0x20, 0x9B, 0xBC, 0xDB, 0x62, 0x3E, 0x92, 0xE6, 0xF9, 0xCD, 0x6B, 0xBB, 0x9C, 0xBA, 0xA7, 0x77, 0x8F, 0xB7, 0xF5, 0xBF, 0xEE, 0x1F, 0x9B, 0xE6, 0xD3, 0x9B, 0x94, 0x39, 0x69, 0x85, 0x6C, 0x1C, 0x63, 0xE6, 0xB0, 0xAA, 0x13, 0xEC, 0x30, 0xE4, 0xCF, 0x88, 0x77 };
+namespace {
+	bool isProtectedStringBytecode(uintptr_t embedded, uintptr_t ptrOff, uintptr_t sizeOff) {
+		if (!Mem::IsValid(embedded))
+			return false;
+
+		const uintptr_t ptr = Mem::Read<uintptr_t>(embedded + ptrOff);
+		const uintptr_t size = Mem::Read<uintptr_t>(embedded + sizeOff);
+		if (!Mem::IsValid(ptr) || size < 12 || size > 65536)
+			return false;
+
+		const auto bytes = Mem::ReadBytesSafe(ptr, 12);
+		if (bytes.size() < 12)
+			return false;
+
+		const uint8_t key[4] = {
+			static_cast<uint8_t>(bytes[0] ^ 'R'),
+			static_cast<uint8_t>((bytes[1] ^ 'S') - 41),
+			static_cast<uint8_t>((bytes[2] ^ 'B') - 82),
+			static_cast<uint8_t>((bytes[3] ^ '1') - 123),
+		};
+
+		constexpr uint8_t zstdMagic[4] = { 0x28, 0xB5, 0x2F, 0xFD };
+		for (int i = 0; i < 4; ++i) {
+			const uint8_t decoded = bytes[8 + i] ^ static_cast<uint8_t>(key[(8 + i) % 4] + (8 + i) * 41);
+			if (decoded != zstdMagic[i])
+				return false;
+		}
+		return true;
+	}
+
+	uintptr_t findBytecodeOffset(uintptr_t scriptInst, uintptr_t& ptrOff, uintptr_t& sizeOff, bool detectLayout) {
+		if (!Mem::IsValid(scriptInst))
+			return 0;
+
+		static constexpr std::array<std::pair<uintptr_t, uintptr_t>, 6> layouts = {{
+			{ 0x18, 0x28 },
+			{ 0x10, 0x20 },
+			{ 0x10, 0x18 },
+			{ 0x18, 0x20 },
+			{ 0x20, 0x28 },
+			{ 0x20, 0x30 },
+		}};
+
+		for (int i = 0x100; i < 0x1000; i += 0x8) {
+			try {
+				const uintptr_t embedded = Mem::Read<uintptr_t>(scriptInst + i);
+				if (!Mem::IsValid(embedded))
+					continue;
+
+				if (detectLayout) {
+					for (const auto& [pOff, sOff] : layouts) {
+						if (isProtectedStringBytecode(embedded, pOff, sOff)) {
+							ptrOff = pOff;
+							sizeOff = sOff;
+							return i;
+						}
+					}
+				} else if (isProtectedStringBytecode(embedded, ptrOff, sizeOff)) {
+					return i;
+				}
+			}
+			catch (const exception&) {}
+		}
+		return 0;
+	}
+}
 
 void Dump::Scripts() {
 	uintptr_t workspace = Roblox::FindFirstChild(Globals::dataModel, "Workspace");
@@ -34,20 +100,7 @@ void Dump::Scripts() {
 		{ lsHash }
 	));
 
-	uintptr_t localScriptBytecodeOffset = 0;
-	for (int i = 0x100; i < 0x1000; i++) {
-		try {
-			uintptr_t embedded = Mem::Read<uintptr_t>(localScript + i);
-			uintptr_t size = Mem::Read<uintptr_t>(embedded + bytecodeSize);
-
-			if (size == sizeof(expectedBytecode))
-			{
-				localScriptBytecodeOffset = i;
-				break;
-			}
-		}
-		catch (const exception&) {}
-	}
+	const uintptr_t localScriptBytecodeOffset = findBytecodeOffset(localScript, bytecodePointer, bytecodeSize, true);
 
 	Globals::offsets.add("ByteCode", "LocalScript", localScriptBytecodeOffset, "unsigned __int64");
 
@@ -71,20 +124,7 @@ void Dump::Scripts() {
 		{ lsHash }
 	));
 
-	uintptr_t moduleScriptBytecodeOffset = 0;
-	for (int i = 0x100; i < 0x1000; i++) {
-		try {
-			uintptr_t embedded = Mem::Read<uintptr_t>(moduleScript + i);
-			uintptr_t size = Mem::Read<uintptr_t>(embedded + bytecodeSize);
-
-			if (size == sizeof(expectedBytecode))
-			{
-				moduleScriptBytecodeOffset = i;
-				break;
-			}
-		}
-		catch (const exception&) {}
-	}
+	const uintptr_t moduleScriptBytecodeOffset = findBytecodeOffset(moduleScript, bytecodePointer, bytecodeSize, false);
 	Globals::offsets.add("ByteCode", "ModuleScript", moduleScriptBytecodeOffset, "unsigned __int64");
 
 	uintptr_t script = Roblox::FindFirstChild(workspace, "Script");
@@ -104,19 +144,6 @@ void Dump::Scripts() {
 		{ lsHash }
 	));
 
-	uintptr_t scriptBytecodeOffset = 0;
-	for (int i = 0x100; i < 0x1000; i++) {
-		try {
-			uintptr_t embedded = Mem::Read<uintptr_t>(script + i);
-			uintptr_t size = Mem::Read<uintptr_t>(embedded + bytecodeSize);
-
-			if (size == sizeof(expectedBytecode))
-			{
-				scriptBytecodeOffset = i;
-				break;
-			}
-		}
-		catch (const exception&) {}
-	}
+	const uintptr_t scriptBytecodeOffset = findBytecodeOffset(script, bytecodePointer, bytecodeSize, false);
 	Globals::offsets.add("ByteCode", "Script", scriptBytecodeOffset, "unsigned __int64");
 }
